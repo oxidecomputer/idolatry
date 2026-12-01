@@ -454,12 +454,12 @@ impl Generator {
                     quote! {
                         {
                             let sender = rm.sender.index();
-                            #( sender != #allowed_callers )&&*
+                            #( sender != userlib::TaskIndex(#allowed_callers) )&&*
                         }
                     }
                 } else {
                     quote! {
-                        ![#( #allowed_callers ),*].contains(&rm.sender.index())
+                        ![#( userlib::TaskIndex(#allowed_callers) ),*].contains(&rm.sender.index())
                     }
                 };
                 quote! {
